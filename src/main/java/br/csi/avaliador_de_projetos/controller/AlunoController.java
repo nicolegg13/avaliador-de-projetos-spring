@@ -1,0 +1,57 @@
+package br.csi.avaliador_de_projetos.controller;
+
+import br.csi.avaliador_de_projetos.model.aluno.Aluno;
+import br.csi.avaliador_de_projetos.service.AlunoService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/aluno")
+public class AlunoController {
+    private AlunoService service;
+    public AlunoController(AlunoService service) {
+        this.service = service;
+    }
+
+//    testar esse método 1o:
+//    http://localhost:8080/avaliador-de-projetos/aluno/listar
+    @GetMapping("/listar")
+    public List<Aluno> listar(){
+        return this.service.listar();
+    }
+
+//    testar esse método 1o
+//    http://localhost:8080/avaliador-de-projetos/aluno/1
+    @GetMapping("/{id}")
+    public Aluno aluno(@PathVariable long id){
+        return this.service.getAluno(id);
+    }
+
+//    exemplo de uso para @RequestBody e POST
+//    http://localhost:8080/avaliador-de-projetos/aluno/print-json
+//    POST: mandar json em body
+    @PostMapping("/print-json")
+    public void printJson(@RequestBody String json){
+        System.out.println(json);
+    }
+
+//    http://localhost:8080/avaliador-de-projetos/aluno
+//    mandar json em body
+    @PostMapping()
+    public void salvar(@RequestBody Aluno aluno){
+        this.service.salvar(aluno);
+    }
+
+//    http://localhost:8080/avaliador-de-projetos/aluno
+    public void atualizar(@RequestBody Aluno aluno){
+        this.service.atualizar(aluno);
+    }
+
+//    http://localhost:8080/avaliador-de-projetos/aluno/1
+    @DeleteMapping("/{id}")
+    public void deletar(@PathVariable long id){
+        this.service.excluir(id);
+    }
+
+}
