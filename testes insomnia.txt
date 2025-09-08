@@ -1,0 +1,14 @@
+{
+	"id": 5,
+	"nome": "novo email Aluno matricula valida",
+	"matricula": "11111111",
+	"email": "{% faker 'randomEmail' %}",
+	"endereco": {
+		"complemento": "casa",
+		"bairro": "Dores",
+		"cep": "97100000",
+		"numero": "1345",
+		"cidiade": "Brasilia",
+		"uf": "DF"
+	}
+}
