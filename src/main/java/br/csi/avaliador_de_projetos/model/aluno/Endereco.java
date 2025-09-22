@@ -26,7 +26,7 @@ public class Endereco {
     private String numero;
 
     @NotBlank
-    private String cidiade;
+    private String cidade;
 
     @NotBlank
     @Size(max = 2)

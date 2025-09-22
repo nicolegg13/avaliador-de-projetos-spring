@@ -2,6 +2,7 @@ package br.csi.avaliador_de_projetos.service;
 
 import br.csi.avaliador_de_projetos.model.aluno.Aluno;
 import br.csi.avaliador_de_projetos.model.aluno.AlunoRepository;
+import br.csi.avaliador_de_projetos.model.projeto.Projeto;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -46,5 +47,11 @@ public class AlunoService {
 //        Aluno a = this.repository.findAlunoByUuid(aluno.getUuid());
 //        a.setMatricula(aluno.getMatricula());
 //    }
+
+    public String atribuirProjeto(Long idAluno, Projeto projeto) {
+        Aluno aluno = this.repository.getReferenceById(idAluno);
+        aluno.setProjeto(projeto);
+        return "Projeto atribuído com sucesso!";
+    }
 
 }

@@ -1,6 +1,7 @@
 package br.csi.avaliador_de_projetos.controller;
 
 import br.csi.avaliador_de_projetos.model.aluno.Aluno;
+import br.csi.avaliador_de_projetos.model.projeto.Projeto;
 import br.csi.avaliador_de_projetos.service.AlunoService;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
@@ -75,6 +76,12 @@ public class AlunoController {
     public ResponseEntity deletar(@PathVariable long id){
         this.service.excluir(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{id}/atribuir-projeto")
+    @Transactional
+    public ResponseEntity vincularProjeto(@PathVariable long id, @RequestBody Projeto projeto){
+        return ResponseEntity.ok(this.service.atribuirProjeto(id, projeto));
     }
 
 }
