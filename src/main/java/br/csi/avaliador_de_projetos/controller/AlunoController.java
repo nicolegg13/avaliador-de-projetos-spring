@@ -3,6 +3,13 @@ package br.csi.avaliador_de_projetos.controller;
 import br.csi.avaliador_de_projetos.model.aluno.Aluno;
 import br.csi.avaliador_de_projetos.model.projeto.Projeto;
 import br.csi.avaliador_de_projetos.service.AlunoService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +21,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/aluno")
+@Tag(name = "Alunos", description = "Path relacionado a operações de alunos")
 public class AlunoController {
     private AlunoService service;
     public AlunoController(AlunoService service) {
@@ -28,12 +36,20 @@ public class AlunoController {
     }
 
 
+
 //    testar esse método 1o
 //    http://localhost:8080/avaliador-de-projetos/aluno/1
+    @Operation(summary = "Buscar usuário", description = "Busca um usuário pelo ID") //descrição do endpoint
+    @ApiResponses(value = { //respostas possiveis que o endpoint pode retornar + descrição
+            @ApiResponse(responseCode = "200", description = "usuário encontrado",
+            content = {@Content(mediaType = "application/json", schema = @Schema(implementation = Aluno.class))}), //tipo de retorno e formato do objeto
+            @ApiResponse(responseCode = "404", description = "usuário não encontrado")
+    })
     @GetMapping("/{id}")
-    public Aluno aluno(@PathVariable long id){
+    public Aluno aluno(@Parameter(description = "ID do usuário a ser buscado") @PathVariable long id){
         return this.service.getAluno(id);
     }
+
 
 
 //    exemplo de uso para @RequestBody e POST
@@ -45,12 +61,19 @@ public class AlunoController {
     }
 
 
-//    http://localhost:8080/avaliador-de-projetos/aluno
-//    mandar json em body
+
+//    http://localhost:8080/avaliador-de-projetos/aluno -- mandar json em body
+    @Operation(summary = "Criar novo usuário", description = "criar um novo usuario no banco de dados e adiciona na lista") //define titulo e dados do endpoint
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Usuário criado com sucesso",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Aluno.class))), //tipo de dado que retorna
+            @ApiResponse(responseCode = "400", description = "Dados fornecidos inválidos", content = @Content)
+    })
     @PostMapping()
     @Transactional
 //    public void salvar(@RequestBody @Valid Aluno aluno){ this.service.salvar(aluno); }
-    public ResponseEntity salvar(@RequestBody @Valid Aluno aluno, UriComponentsBuilder uriBuilder){
+    public ResponseEntity<Aluno> salvar(@RequestBody @Valid Aluno aluno, UriComponentsBuilder uriBuilder){
         this.service.salvar(aluno);
         //monta a URi da aplicação dinamicamnete
         URI uri = uriBuilder.path("/aluno/{uuid}").buildAndExpand(aluno.getUuid()).toUri();
@@ -58,6 +81,7 @@ public class AlunoController {
         //o parametro Location com a URI de acesso ao recurso criado
         return ResponseEntity.created(uri).body(aluno);
     }
+
 
 
 //    http://localhost:8080/avaliador-de-projetos/aluno
@@ -70,6 +94,7 @@ public class AlunoController {
     }
 
 
+
 //    http://localhost:8080/avaliador-de-projetos/aluno/1
     @DeleteMapping("/{id}")
 //    public void deletar(@PathVariable long id){ this.service.excluir(id); }
@@ -77,6 +102,7 @@ public class AlunoController {
         this.service.excluir(id);
         return ResponseEntity.noContent().build();
     }
+
 
     @PostMapping("/{id}/atribuir-projeto")
     @Transactional
